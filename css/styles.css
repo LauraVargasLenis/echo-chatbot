@@ -1,0 +1,150 @@
+:root{color-scheme:dark;--bg:#07120f;--card:#0d1916;--elev:#1d2926;--line:#263630;--muted:#a0b6ad;--white:#f4fff9;--mint:#7ff3c7;--green:#40dba9;--bad:#ffb3a8}
+*{box-sizing:border-box}html{height:100%;-webkit-text-size-adjust:100%}body{margin:0;min-height:100%;min-height:100dvh;font-family:'DM Sans',system-ui,sans-serif;color:var(--white);background:radial-gradient(ellipse at 73% 24%,#abffc1 0%,#d2ffdf 26%,#ccf3ed 58%,#a4e7e0 100%);display:grid;place-items:center;padding:24px}
+button,input{font:inherit}button{cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+main.asistente{width:min(100%,420px);height:min(800px,calc(100dvh - 48px));min-height:490px;background:radial-gradient(circle at 90% 30%,#102c24 0,transparent 55%),var(--bg);border:1px solid #152620;border-radius:35px;box-shadow:0 25px 70px #062e2140;display:flex;flex-direction:column;overflow:hidden}
+.cabecera{padding:23px 22px 15px;display:flex;justify-content:space-between;align-items:center;flex:none}.identidad{display:flex;align-items:center;gap:11px}.logo{display:grid;place-items:center;background:#183a30;border:1px solid #2c6a53;color:var(--mint);width:43px;height:43px;border-radius:15px;font-size:29px}.superior{color:var(--muted);font-size:.63rem;letter-spacing:.16em;font-weight:700}h1{font-size:1.18rem;margin:2px 0 0;letter-spacing:-.03em}.encendido{width:7px;height:7px;display:inline-block;background:var(--green);border-radius:50%;vertical-align:middle;box-shadow:0 0 12px var(--green)}.icono-boton{border:1px solid var(--line);border-radius:50%;background:#1b2c25;color:var(--white);width:38px;height:38px;font-size:1.4rem}
+.aviso{flex:none;margin:0 20px;padding:10px 12px;font-size:.69rem;line-height:1.48;color:#c1d7cb;background:#152520;border:1px solid #294238;border-radius:11px}
+.chat{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:15px;padding:18px 20px 22px;scrollbar-width:thin;scrollbar-color:#315445 transparent}.bienvenida{margin:auto;text-align:center;width:100%;max-width:300px;padding:14px 0 24px}.orbe{width:160px;height:160px;margin:0 auto 24px;position:relative;display:grid;place-items:center;filter:drop-shadow(0 0 24px #21ffb75c)}.orbe-anillo{position:absolute;border:2px solid #39dfb6;border-radius:44% 56% 56% 44% / 55% 42% 58% 45%;width:110px;height:110px;box-shadow:0 0 16px #33ffc065,inset 0 0 16px #2befad54}.anillo-1{transform:rotate(15deg) scaleX(.95);animation:giro 11s linear infinite}.anillo-2{transform:rotate(65deg) scaleX(.88);animation:giro2 9s linear infinite;border-color:#56f9d3}.anillo-3{transform:rotate(118deg) scaleX(.9);animation:giro 14s linear infinite;border-color:#2a9f87}.orbe-centro{width:69px;height:69px;background:radial-gradient(circle,#081a15 40%,#08352b 100%);border:1px solid #75ffd3;border-radius:50%;box-shadow:0 0 23px #41ffbf83}.saludo{font-size:.7rem;letter-spacing:.22em;font-weight:700;color:var(--mint);margin:0 0 13px}.bienvenida h2{font-size:1.65rem;letter-spacing:-.04em;line-height:1.2;margin:0 0 13px;font-weight:500}.bienvenida h2 span{color:var(--mint)}.intro{color:var(--muted);font-size:.83rem;line-height:1.65;margin:0}
+@keyframes giro{to{transform:rotate(375deg) scaleX(.95)}}@keyframes giro2{to{transform:rotate(-295deg) scaleX(.88)}}
+.mensaje{max-width:87%;font-size:.82rem;line-height:1.55;padding:12px 15px;border-radius:15px;overflow-wrap:anywhere;white-space:pre-line}.mensaje.usuario{align-self:flex-end;background:#245548;color:#fff;border-bottom-right-radius:4px}.mensaje.asistente{align-self:flex-start;background:#29312f;color:#eefbf5;border-bottom-left-radius:4px}.mensaje.asistente.error{color:#ffd4cd;background:#422721;border:1px solid #734239}.mensaje.cargando{color:var(--mint)}.fuente{font-size:.72rem;margin:10px 0 0;color:#bbd7cb;white-space:normal}.fuente a{color:var(--mint);text-underline-offset:3px}.mensaje .momento{display:block;text-align:right;font-size:.64rem;color:#b8d0c5;margin-top:5px}
+.inferior{flex:none;background:linear-gradient(0deg,#07120f 88%,#07120f00);padding:7px 18px 17px}.sugerencias{display:flex;gap:7px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:none}.sugerencias::-webkit-scrollbar{display:none}.sugerencia{flex:none;background:#182b24;border:1px solid #335546;color:#b9f7de;border-radius:100px;padding:9px 11px;font-size:.69rem;white-space:nowrap}.sugerencia:hover{background:#25513e}.estado-voz{font-size:.73rem;color:var(--mint);min-height:0;text-align:center;line-height:1.4}.estado-voz:not(:empty){padding:3px 0 10px}.campo-enviar{display:flex;align-items:center;gap:8px;background:#192923;border:1px solid #365247;border-radius:35px;padding:6px 6px 6px 17px;min-width:0}.campo-enviar input{width:0;min-width:0;flex:1;border:none;background:transparent;color:var(--white);font-size:.76rem;outline:none;padding:10px 0}.campo-enviar input::placeholder{color:#9bb5a8}.campo-enviar input:focus-visible{outline:none}.boton-enviar,.boton-voz{flex:none;width:38px;height:38px;border-radius:50%;border:0;display:grid;place-items:center}.boton-enviar{background:#30473c;color:#dffdf0}.boton-voz{background:var(--mint);color:#073025;box-shadow:0 0 20px #64fbc440}.boton-voz.escuchando{animation:pulso 1s ease-in-out infinite;box-shadow:0 0 0 8px #7ff3c729}.boton-voz.no-disponible{opacity:.45}@keyframes pulso{50%{box-shadow:0 0 0 12px #7ff3c70a;transform:scale(1.06)}}
+.pie{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:13px}.humano{font-size:.74rem;color:var(--mint);text-decoration:none;font-weight:600}.humano:hover{text-decoration:underline}.pie span{font-size:.58rem;color:#91a99d;text-align:right;max-width:150px}.solo-lectores{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:600px){body{display:block;background:var(--bg);padding:0}main.asistente{width:100%;height:100dvh;min-height:0;max-width:none;border:0;border-radius:0;box-shadow:none}.cabecera{padding:calc(17px + env(safe-area-inset-top)) 17px 12px}.aviso{margin:0 15px}.chat{padding:17px 15px}.inferior{padding:7px 12px calc(14px + env(safe-area-inset-bottom))}.pie span{display:none}.orbe{width:138px;height:138px;margin-bottom:13px}.bienvenida{padding:4px 0}}
+@media(max-height:620px){.bienvenida{padding:0}.orbe{width:100px;height:100px;margin-bottom:8px;transform:scale(.72)}.bienvenida h2{font-size:1.3rem}.intro{font-size:.72rem}.chat{padding-top:9px;padding-bottom:9px}.cabecera{padding-top:12px;padding-bottom:9px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+
+/* Selector discreto: conserva el diseño original de Echo. */
+.acciones-cabecera{display:flex;align-items:center;gap:8px;min-width:0}
+.selector-modelo{max-width:145px;min-width:0;background:#192923;border:1px solid var(--line);border-radius:18px;padding:7px;color:var(--mint);font:600 .65rem 'DM Sans',sans-serif;outline-offset:2px}
+.selector-modelo option{background:#192923;color:var(--white)}
+@media(max-width:380px){.selector-modelo{max-width:112px}.cabecera{gap:8px}.superior{font-size:.57rem}.identidad{gap:7px}.logo{width:36px;height:36px}}
+
+/* Corrección: las burbujas ocupan solo el espacio de su contenido. */
+.chat > .mensaje {
+  flex: 0 0 auto;
+  min-height: 0;
+  height: fit-content;
+  max-height: none;
+  width: fit-content;
+  max-width: 87%;
+}
+.chat > .mensaje.usuario { align-self: flex-end; }
+.chat > .mensaje.asistente { align-self: flex-start; }
+
+/* Sin las tarjetas de sugerencias: el formulario aprovecha el espacio disponible. */
+.inferior { padding-top: 12px; }
+
+/* ============================================================
+   ECHO + COMPAÑEROS ANIMADOS ORIGINALES
+   Los robots se dibujan en SVG (sin imágenes o librerías externas).
+   ============================================================ */
+:root { --panel-claro:#19352c; --borde-brillo:#436b57; }
+body { position:relative; isolation:isolate; }
+body::before { content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; background-image:radial-gradient(#fff9 1px,transparent 1.3px); background-size:47px 47px; opacity:.2; }
+.experiencia { width:min(100%,1090px); display:grid; grid-template-columns:minmax(0,620px) minmax(0,340px); align-items:stretch; justify-content:center; gap:18px; }
+.experiencia > main.asistente { width:100%; max-width:none; height:min(790px,calc(100dvh - 48px)); }
+.cabecera {gap:12px;}
+.selector-modelo {max-width:196px; font-size:.7rem;}
+.barra-companero {display:flex; flex:none; align-items:center; justify-content:space-between; gap:10px; margin:11px 20px 0; padding:3px 0; }
+.texto-companero {font-size:.72rem; color:#b9d4c7; font-weight:600; white-space:nowrap;}
+.selector-companero {display:flex; align-items:center; gap:6px; min-width:0;}
+.opcion-companero {border:1px solid #395e4c; color:#cbeadb; background:#172820; border-radius:99px; padding:8px 12px; font-weight:600; font-size:.72rem; display:inline-flex; justify-content:center; align-items:center; gap:6px; transition:transform .18s ease, background .2s ease, box-shadow .2s ease, border-color .2s ease; white-space:nowrap; }
+.opcion-companero:hover {transform:translateY(-2px); background:#244a37; }
+.opcion-companero.activo {color:#d9fff0; border-color:#7ff3c7; background:#1a4d3c; box-shadow:0 0 0 1px #5ce9b244, 0 0 16px #56ffc333;}
+.opcion-companero span {font-size:1rem;line-height:1;}
+
+/* Panel lateral en desktop. */
+.personajes {min-width:0; height:min(790px,calc(100dvh - 48px)); border:1px solid #2e6755; background:radial-gradient(circle at 55% 42%,#1b4a3d 0,#102820 48%,#0b1d18 86%); border-radius:33px; box-shadow:0 24px 55px #062e213a; padding:22px 18px 18px; display:flex; flex-direction:column; overflow:hidden; position:relative; color:var(--white); }
+.cabecera-personajes {display:flex; align-items:flex-start; justify-content:space-between; gap:8px; position:relative; z-index:4; flex:none;}
+.etiqueta-personajes {font-size:.61rem; letter-spacing:.2em; font-weight:700; color:#8bcbb3;}
+.titulos-personajes h2 {font-weight:600; letter-spacing:-.035em; margin:7px 0 0; font-size:1.14rem;}
+.titulos-personajes h2 span {color:var(--mint)}
+.boton-ocultar {display:flex; align-items:center; justify-content:center; gap:7px; background:#25473c; color:#c9f8df; border:1px solid #39735c; border-radius:999px; padding:8px 10px; font-size:.66rem; flex:none; }
+.boton-ocultar:hover {background:#316851;}
+.icono-ocultar {font-size:.9rem;line-height:1;}
+.escena-personajes {position:relative; flex:1; min-height:0; margin:8px -16px 0; isolation:isolate; }
+.escena-personajes::after {content:"";position:absolute;bottom:12%;left:10%;width:80%;height:10%;background:radial-gradient(ellipse,#40ecb729,transparent 71%);filter:blur(3px);border-radius:50%;pointer-events:none;z-index:0;}
+.estrellas-escena {position:absolute;inset:0;pointer-events:none;}
+.estrellas-escena i {position:absolute;width:4px;height:4px;border-radius:50%;background:#84fbd2;box-shadow:0 0 12px #8efadc;animation:brillar 4s ease-in-out infinite alternate;}
+.estrellas-escena i:nth-child(1){top:17%;left:17%;animation-delay:.2s}.estrellas-escena i:nth-child(2){top:33%;left:85%;width:3px;height:3px;animation-delay:2s}.estrellas-escena i:nth-child(3){top:60%;left:8%;width:2px;height:2px;animation-delay:1s}.estrellas-escena i:nth-child(4){top:11%;left:67%;width:2px;height:2px;animation-delay:1.5s}.estrellas-escena i:nth-child(5){top:79%;left:89%;animation-delay:3s}.estrellas-escena i:nth-child(6){top:47%;left:52%;width:2px;height:2px;animation-delay:1.2s}
+.mascota {background:transparent; border:0; padding:0; position:absolute; width:min(85%,240px); height:auto; aspect-ratio:236 / 268; left:50%; bottom:13%; transform:translateX(-50%); display:block; cursor:pointer; overflow:visible; isolation:isolate; -webkit-tap-highlight-color:transparent;}
+.mascota:focus-visible{outline:2px dashed var(--mint);outline-offset:3px;border-radius:20px}
+.svg-mascota{width:100%;height:100%;overflow:visible;display:block;filter:drop-shadow(0 12px 15px #0007)}
+.mascota-wally .svg-mascota {animation:andar-flotando 4.3s ease-in-out infinite;}
+.mascota-eva .svg-mascota {animation:levitar 3.6s ease-in-out infinite;}
+.mascota-eva {width:min(77%,225px);aspect-ratio:218 / 272;bottom:12%;}
+.personajes[data-modo="wally"] .mascota-eva,
+.personajes[data-modo="eva"] .mascota-wally {display:none;}
+.personajes[data-modo="ambos"] .mascota-wally {left:29%;width:64%;bottom:10%;z-index:2;}
+.personajes[data-modo="ambos"] .mascota-eva {left:73%;width:58%;bottom:25%;z-index:1;}
+/* Los globos aparecen al pasar el cursor, enfocar o tocar el robot. */
+.globo-saludo {position:absolute; z-index:6; top:-12%; left:50%; transform:translate(-50%,9px) scale(.94); border:1px solid #8df9ce; background:#143d30f2; color:#edfff7; padding:9px 12px; white-space:nowrap; font-size:.76rem; font-weight:700; border-radius:15px; box-shadow:0 0 18px #44ffc756; opacity:0; pointer-events:none; transition:opacity .2s ease,transform .2s ease;}
+.globo-saludo::after {content:"";position:absolute;bottom:-6px;left:50%;width:10px;height:10px;background:#143d30;transform:translateX(-50%) rotate(45deg);border-right:1px solid #8df9ce;border-bottom:1px solid #8df9ce;}
+.mascota:hover .globo-saludo,.mascota:focus-visible .globo-saludo,.mascota.saludando .globo-saludo {opacity:1;transform:translate(-50%,0) scale(1);}
+.w-arm-wave {transform-box:view-box; transform-origin:183px 153px;}
+.mascota-wally:hover .w-arm-wave,.mascota-wally:focus-visible .w-arm-wave,.mascota-wally.saludando .w-arm-wave{animation:saludar-brazo .42s ease-in-out 5 alternate;}
+.mascota-wally:hover .w-eyes,.mascota-wally.saludando .w-eyes{animation:mirar-arriba .7s ease-in-out 2 alternate;transform-origin:120px 105px;}
+.e-eyes {transform-box:view-box;transform-origin:110px 83px;animation:parpadeo 6.8s ease-in-out infinite;}
+.e-fin-left,.e-fin-right {transform-box:fill-box;transform-origin:center top;}
+.mascota-eva:hover .e-fin-left,.mascota-eva.saludando .e-fin-left {animation:alita-izquierda .5s ease-in-out 4 alternate;}
+.mascota-eva:hover .e-fin-right,.mascota-eva.saludando .e-fin-right {animation:alita-derecha .5s ease-in-out 4 alternate;}
+.e-spark,.w-antenna-glow {animation:brillar 2.7s ease-in-out infinite alternate;}
+.pie-personajes {flex:none;display:flex;align-items:flex-start;gap:9px;border:1px solid #365e4b;background:#1a382bba;border-radius:15px;padding:12px;min-height:60px;}
+.pie-personajes p {margin:0;font-size:.73rem;color:#cbebda;line-height:1.55;}
+.punto-vivo {width:8px;height:8px;display:block;background:var(--mint);box-shadow:0 0 8px var(--mint);border-radius:50%;margin-top:5px;flex:none}
+.nota-personajes {font-size:.64rem;line-height:1.45;color:#88b9a3;margin:10px 2px 0;text-align:center;}
+.personajes.ocultos .escena-personajes,.personajes.ocultos .pie-personajes,.personajes.ocultos .nota-personajes{display:none;}
+.personajes.ocultos .cabecera-personajes{align-items:center;}
+.personajes.ocultos .titulos-personajes h2{font-size:.85rem;}
+@keyframes andar-flotando{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-7px) rotate(1deg)}}
+@keyframes levitar{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-13px) rotate(2deg)}}
+@keyframes saludar-brazo{0%{transform:rotate(0deg)}100%{transform:rotate(-20deg)}}
+@keyframes alita-izquierda{to{transform:rotate(-12deg)}}
+@keyframes alita-derecha{to{transform:rotate(12deg)}}
+@keyframes parpadeo{0%,42%,45%,100%{transform:scaleY(1)}43%{transform:scaleY(.08)}}
+@keyframes mirar-arriba{to{transform:translateY(-3px)}}
+@keyframes brillar{from{opacity:.35}to{opacity:1}}
+
+/* Tablet y celular: el robot se vuelve un widget flotante ocultable. */
+@media(max-width:940px){
+  .experiencia{width:100%;display:block;}
+  .experiencia > main.asistente{width:100%;}
+  .personajes{position:fixed;z-index:30;right:12px;bottom:calc(115px + env(safe-area-inset-bottom));width:142px;height:200px;min-height:0;margin:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;overflow:visible;pointer-events:none;}
+  .cabecera-personajes{position:absolute;top:0;right:0;pointer-events:none;z-index:10;}
+  .titulos-personajes,.pie-personajes,.nota-personajes{display:none;}
+  .boton-ocultar{pointer-events:auto;min-width:35px;height:35px;padding:0 8px;background:#164232eb;box-shadow:0 5px 18px #0008;}
+  .texto-ocultar{display:none;}
+  .escena-personajes{position:absolute;inset:15px 0 0;margin:0;pointer-events:none;}
+  .escena-personajes::after{bottom:2%;}
+  .mascota{pointer-events:auto;width:127px;bottom:0;left:50%;filter:drop-shadow(0 6px 12px #0009)}
+  .mascota-eva{width:115px;bottom:3%;}
+  .personajes[data-modo="ambos"] .mascota-wally{left:29%;bottom:0;width:85px;}
+  .personajes[data-modo="ambos"] .mascota-eva{left:73%;bottom:20%;width:83px;}
+  .globo-saludo{font-size:.62rem;padding:7px 9px;top:-18%;}
+  .personajes.ocultos{height:35px;width:40px;}
+  .personajes.ocultos .cabecera-personajes{top:0;right:0;}
+}
+@media(min-width:601px) and (max-width:940px){.experiencia{max-width:620px;margin:auto;}.personajes{right:max(14px,calc((100vw - 620px)/2 + 12px));}}
+@media(max-width:600px){
+  .experiencia > main.asistente{height:100dvh;}
+  .barra-companero{margin:9px 15px 0;gap:7px;}
+  .texto-companero{font-size:.65rem;}
+  .opcion-companero{padding:7px 9px;font-size:.67rem;gap:4px;}
+  .selector-companero{gap:4px;}
+  .selector-modelo{max-width:124px;}
+  .personajes{bottom:calc(116px + env(safe-area-inset-bottom));}
+}
+@media(max-width:390px){
+  .texto-companero{display:none;}
+  .barra-companero{justify-content:center;}
+  .selector-modelo{max-width:112px;}
+  .opcion-companero{padding:7px 14px;}
+}
+@media(max-height:610px) and (max-width:940px){
+  .personajes{bottom:calc(96px + env(safe-area-inset-bottom));transform:scale(.78);transform-origin:bottom right;}
+  .barra-companero{margin-top:5px;}
+}
+@media(prefers-reduced-motion:reduce){
+  .mascota .svg-mascota,.e-eyes,.e-spark,.w-antenna-glow,.estrellas-escena i {animation:none!important;}
+  .mascota:hover .w-arm-wave,.mascota.saludando .w-arm-wave,.mascota:hover .e-fin-left,.mascota.saludando .e-fin-left,.mascota:hover .e-fin-right,.mascota.saludando .e-fin-right{animation:none!important;}
+}
