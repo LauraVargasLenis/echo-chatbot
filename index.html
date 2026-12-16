@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#081512">
+  <meta name="description" content="Echo, chatbot de RIWI con tres modelos de IA, dictado por voz y compañeros robot animados.">
+  <title>Echo · Asistente de IA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <div class="experiencia">
+    <main class="asistente" aria-label="Asistente del clan Turing PM">
+      <header class="cabecera">
+        <div class="identidad">
+          <div class="logo" aria-hidden="true">✳</div>
+          <div><span class="superior">RIWI · TURING PM</span><h1>Echo <span class="encendido" aria-label="En línea"></span></h1></div>
+        </div>
+        <div class="acciones-cabecera">
+          <label class="solo-lectores" for="modelo">Modelo de inteligencia artificial</label>
+          <select id="modelo" class="selector-modelo" aria-label="Modelo de inteligencia artificial"><option>Cargando…</option></select>
+          <button type="button" class="icono-boton limpiar" id="limpiar" title="Reiniciar conversación" aria-label="Reiniciar conversación">↻</button>
+        </div>
+      </header>
+
+      <p class="aviso" id="aviso">ⓘ Chatbot de demostración: sus respuestas son generadas por IA y pueden contener errores. Verifica siempre las fuentes.</p>
+
+      <div class="barra-companero" role="group" aria-label="Elegir compañero animado">
+        <span class="texto-companero">Tu compañero</span>
+        <div class="selector-companero">
+          <button class="opcion-companero activo" type="button" data-companero="wally" aria-pressed="true"><span aria-hidden="true">▣</span> Wally</button>
+          <button class="opcion-companero" type="button" data-companero="eva" aria-pressed="false"><span aria-hidden="true">✦</span> Eva</button>
+          <button class="opcion-companero" type="button" data-companero="ambos" aria-pressed="false"><span aria-hidden="true">♧</span> Ambos</button>
+        </div>
+      </div>
+
+      <section class="chat" id="chat" role="log" aria-live="polite" aria-relevant="additions" aria-label="Conversación">
+        <div class="bienvenida" id="bienvenida">
+          <div class="orbe" aria-hidden="true"><div class="orbe-anillo anillo-1"></div><div class="orbe-anillo anillo-2"></div><div class="orbe-anillo anillo-3"></div><div class="orbe-centro"></div></div>
+          <p class="saludo">HOLA, CODER 👋</p>
+          <h2>¿En qué puedo <span>ayudarte?</span></h2>
+          <p class="intro">Pregunta sobre programación, cambia de modelo sin perder la conversación o habla usando el micrófono.</p>
+        </div>
+      </section>
+
+      <div class="inferior">
+        <div class="estado-voz" id="estado-voz" role="status" aria-live="polite"></div>
+        <form id="formulario" class="formulario">
+          <label class="solo-lectores" for="pregunta">Tu pregunta</label>
+          <div class="campo-enviar">
+            <input id="pregunta" name="pregunta" type="text" maxlength="300" placeholder="Escribe o dicta una pregunta..." autocomplete="off" required>
+            <button class="boton-enviar" id="enviar" type="submit" aria-label="Enviar pregunta" title="Enviar pregunta">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 14-7-5 14-2.6-6.4L5 12Z"/><path d="m11.4 12.6 7.6-7.6"/></svg>
+            </button>
+            <button class="boton-voz" id="microfono" type="button" aria-label="Iniciar dictado por voz" title="Dictar pregunta" aria-pressed="false">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5m-4 0h8"/></svg>
+            </button>
+          </div>
+        </form>
+        <div class="pie"><a class="humano" href="https://meet.google.com/ypn-jseq-jon" target="_blank" rel="noopener noreferrer" id="contacto-coach">🙋 Hablar con un asesor</a><span>Tu información merece una respuesta confiable.</span></div>
+      </div>
+    </main>
+
+    <aside class="personajes" id="personajes" data-modo="wally" aria-label="Compañeros animados de Echo">
+      <div class="cabecera-personajes">
+        <div class="titulos-personajes"><span class="etiqueta-personajes">TUS COMPAÑEROS</span><h2>Un equipo contigo <span>✦</span></h2></div>
+        <button class="boton-ocultar" id="ocultar-personajes" type="button" aria-expanded="true" aria-controls="escena-personajes" aria-label="Ocultar personajes" title="Ocultar personajes"><span aria-hidden="true" class="icono-ocultar">✕</span><span class="texto-ocultar">Ocultar</span></button>
+      </div>
+      <div class="escena-personajes" id="escena-personajes">
+        <div class="estrellas-escena" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <button class="mascota mascota-wally" id="mascota-wally" type="button" aria-label="Saludar a Wally" title="Saludar a Wally">
+          <span class="globo-saludo">¡Hola! Soy Wally 👋</span>
+          <svg class="svg-mascota wally-svg" viewBox="0 0 236 268" role="img" aria-label="Wally, robot explorador de ruedas con ojos mecánicos, diseño original" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="w-metal" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#ffc575"/><stop offset=".45" stop-color="#b87335"/><stop offset="1" stop-color="#593d31"/></linearGradient>
+              <linearGradient id="w-eye" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#bbd5d4"/><stop offset=".5" stop-color="#5d8387"/><stop offset="1" stop-color="#304a51"/></linearGradient>
+              <radialGradient id="w-lens"><stop stop-color="#befff3"/><stop offset=".28" stop-color="#3aacc0"/><stop offset=".52" stop-color="#18395e"/><stop offset="1" stop-color="#071321"/></radialGradient>
+              <linearGradient id="w-track" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#566267"/><stop offset="1" stop-color="#1e2528"/></linearGradient>
+              <filter id="w-shadow"><feDropShadow dx="0" dy="8" stdDeviation="5" flood-color="#000000" flood-opacity=".45"/></filter>
+            </defs>
+            <ellipse cx="116" cy="253" rx="88" ry="10" fill="#47e9ba" opacity=".1"/>
+            <g class="w-body" filter="url(#w-shadow)">
+              <g class="w-track-left"><rect x="32" y="182" width="51" height="66" rx="22" fill="url(#w-track)" stroke="#7b8180" stroke-width="3"/><path d="M35 201h45M33 219h49M37 236h43" stroke="#111c1e" stroke-width="8"/><circle cx="57" cy="214" r="12" fill="#363e40" stroke="#a5a39a" stroke-width="3"/></g>
+              <g class="w-track-right"><rect x="153" y="182" width="51" height="66" rx="22" fill="url(#w-track)" stroke="#7b8180" stroke-width="3"/><path d="M155 201h47M154 219h49M157 236h44" stroke="#111c1e" stroke-width="8"/><circle cx="180" cy="214" r="12" fill="#363e40" stroke="#a5a39a" stroke-width="3"/></g>
+              <rect x="62" y="142" width="120" height="83" rx="12" fill="url(#w-metal)" stroke="#efbb77" stroke-width="3"/>
+              <path d="M73 151h98v64H73z" fill="#a36735" opacity=".47"/>
+              <rect x="81" y="162" width="74" height="39" rx="5" fill="#34403b" stroke="#e0a668" stroke-width="3"/>
+              <path d="M91 173h19M91 181h24M91 190h15" stroke="#adcf8e" stroke-width="3" stroke-linecap="round"/>
+              <rect x="128" y="171" width="15" height="25" rx="3" fill="#6ff5bf" opacity=".8"/>
+              <circle cx="168" cy="158" r="4" fill="#fff1ae"/>
+              <circle cx="168" cy="211" r="4" fill="#513325"/>
+              <rect x="103" y="106" width="28" height="45" rx="9" fill="#687a79" stroke="#d8c4a8" stroke-width="3"/>
+              <g class="w-eyes">
+                <path d="M73 114q31-17 52-6q18-14 39 2" fill="none" stroke="#56646a" stroke-width="11"/>
+                <rect x="40" y="65" width="81" height="66" rx="21" fill="url(#w-eye)" stroke="#c8d0c7" stroke-width="5" transform="rotate(-9 80 98)"/>
+                <rect x="119" y="62" width="82" height="66" rx="21" fill="url(#w-eye)" stroke="#c8d0c7" stroke-width="5" transform="rotate(8 160 95)"/>
+                <circle cx="80" cy="97" r="26" fill="#08171c" stroke="#1d2a30" stroke-width="6"/><circle cx="80" cy="97" r="18" fill="url(#w-lens)"/><circle cx="73" cy="88" r="6" fill="#e8ffff" opacity=".82"/>
+                <circle cx="159" cy="95" r="26" fill="#08171c" stroke="#1d2a30" stroke-width="6"/><circle cx="159" cy="95" r="18" fill="url(#w-lens)"/><circle cx="153" cy="86" r="6" fill="#e8ffff" opacity=".8"/>
+              </g>
+              <g class="w-arm-left"><circle cx="60" cy="153" r="12" fill="#64716c" stroke="#edbf87" stroke-width="3"/><path d="M57 159L32 184L18 168" fill="none" stroke="#a77b53" stroke-width="14" stroke-linecap="round"/><path d="M18 168l-13-11m13 11 12-10" stroke="#b2b3aa" stroke-width="8" stroke-linecap="round"/></g>
+              <g class="w-arm-wave"><circle cx="183" cy="153" r="12" fill="#64716c" stroke="#edbf87" stroke-width="3"/><path d="M190 151L209 125L200 106" fill="none" stroke="#c18855" stroke-width="13" stroke-linecap="round"/><path d="M200 106l-13-10m13 10 10-12" stroke="#b4b9ad" stroke-width="8" stroke-linecap="round"/></g>
+              <path d="M78 150h88" stroke="#ffe2a1" stroke-width="2" opacity=".6"/><circle cx="89" cy="213" r="3" fill="#efc68c"/>
+            </g>
+            <path class="w-antenna-glow" d="M117 43v-11m-13 8-7-8m27 8 7-8" stroke="#7ff3c7" stroke-width="3" stroke-linecap="round" fill="none"/>
+          </svg>
+        </button>
+
+        <button class="mascota mascota-eva" id="mascota-eva" type="button" aria-label="Saludar a Eva" title="Saludar a Eva">
+          <span class="globo-saludo">¡Hola! Soy Eva ✨</span>
+          <svg class="svg-mascota eva-svg" viewBox="0 0 218 272" role="img" aria-label="Eva, robot blanco flotante de visor luminoso, diseño original" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="e-shell" x1="0" x2=".9" y1="0" y2="1"><stop stop-color="#ffffff"/><stop offset=".48" stop-color="#ddeff3"/><stop offset="1" stop-color="#8daeb7"/></linearGradient>
+              <linearGradient id="e-face" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#131c30"/><stop offset="1" stop-color="#020710"/></linearGradient>
+              <radialGradient id="e-halo"><stop stop-color="#91ffff" stop-opacity=".8"/><stop offset="1" stop-color="#2fd9ff" stop-opacity="0"/></radialGradient>
+              <filter id="e-glow"><feGaussianBlur stdDeviation="3"/></filter>
+              <filter id="e-shadow"><feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#003244" flood-opacity=".45"/></filter>
+            </defs>
+            <ellipse class="e-halo" cx="107" cy="242" rx="68" ry="25" fill="url(#e-halo)" opacity=".5"/>
+            <g class="e-body" filter="url(#e-shadow)">
+              <path class="e-fin-left" d="M66 125C42 111 23 129 23 150c0 26 16 44 33 38l17-48z" fill="url(#e-shell)" stroke="#bdd6de" stroke-width="2"/>
+              <path class="e-fin-right" d="M156 125c24-14 42 4 42 25 0 26-16 44-33 38l-17-48z" fill="url(#e-shell)" stroke="#bdd6de" stroke-width="2"/>
+              <path d="M63 115c-6 16-7 63 7 92 13 27 27 35 40 35s29-8 42-35c14-29 13-76 6-92-22-19-76-19-95 0Z" fill="url(#e-shell)" stroke="#f4fbff" stroke-width="3"/>
+              <path d="M86 185h44" stroke="#c2d5df" stroke-width="3" stroke-linecap="round"/>
+              <path d="M101 204h18" stroke="#69d6e3" stroke-width="4" stroke-linecap="round" opacity=".75"/>
+              <path d="M53 91C48 41 71 21 110 21c42 0 66 27 60 71-4 31-28 45-62 45-31 0-51-16-55-46Z" fill="url(#e-shell)" stroke="#f8fdff" stroke-width="3"/>
+              <path d="M64 88C60 54 80 44 111 44c33 0 49 15 46 45-2 23-21 33-47 33-25 0-43-9-46-34Z" fill="url(#e-face)"/>
+              <g class="e-eyes">
+                <path d="M79 83q10-13 23-2" fill="none" stroke="#59eaff" stroke-width="7" stroke-linecap="round"/>
+                <path d="M119 81q13-11 24 3" fill="none" stroke="#59eaff" stroke-width="7" stroke-linecap="round"/>
+              </g>
+              <path d="M102 110q10 7 20 0" stroke="#5fe9ef" stroke-width="2" fill="none" stroke-linecap="round" opacity=".65"/>
+              <circle cx="110" cy="160" r="9" fill="#79f2d3" opacity=".38"/>
+            </g>
+            <path class="e-spark" d="M177 42v-15m-8 8h16" stroke="#7bedf1" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+      <div class="pie-personajes"><span class="punto-vivo" aria-hidden="true"></span><p id="descripcion-companero">Wally te acompaña con curiosidad y mucha energía.</p></div>
+      <p class="nota-personajes">Pasa el cursor, toca o usa el teclado para saludarlos.</p>
+      <span id="estado-personajes" class="solo-lectores" role="status" aria-live="polite"></span>
+    </aside>
+  </div>
+</body>
+</html>
